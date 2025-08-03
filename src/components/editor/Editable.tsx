@@ -20,7 +20,7 @@ export const Editable: React.FC<EditableProps> = ({
   onKeyDown,
 }) => {
   const editableRef = useRef<HTMLDivElement>(null);
-  const { focusedBlockId, setFocusedBlock } = useEditorStore();
+  const { stateCount, focusedBlockId, setFocusedBlock } = useEditorStore();
   const isFocused = focusedBlockId === blockId;
 
   // Focus management
@@ -39,7 +39,7 @@ export const Editable: React.FC<EditableProps> = ({
         selection?.addRange(range);
       }
     }
-  }, [isFocused]);
+  }, [isFocused, stateCount]);
 
   // Update content when prop changes
   useEffect(() => {
@@ -119,13 +119,12 @@ export const Editable: React.FC<EditableProps> = ({
         'empty:before:content-[attr(data-placeholder)] empty:before:text-muted-foreground empty:before:pointer-events-none',
         className
       )}
-      data-placeholder={placeholder}
+      data-placeholder={isFocused?placeholder:""}
       onInput={handleInput}
       onFocus={handleFocus}
       onKeyDown={handleKeyDown}
       onPaste={handlePaste}
       role="textbox"
-      aria-label={placeholder}
     />
   );
 };

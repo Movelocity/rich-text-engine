@@ -33,13 +33,6 @@ export const ParagraphBlock: React.FC<ParagraphBlockProps> = ({ block, isVisible
       
       convertBlockType(block.id, headingType);
       updateBlockContent(block.id, newContent);
-    } else if (text.match(/^#{1,6}$/)) {
-      // Handle case where user just types "###" without content yet
-      const level = text.length;
-      const headingType = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-      
-      convertBlockType(block.id, headingType);
-      updateBlockContent(block.id, '');
     } else if (text === '-' || text === '*') {
       convertBlockType(block.id, 'ul-item');
       updateBlockContent(block.id, '');
@@ -61,7 +54,8 @@ export const ParagraphBlock: React.FC<ParagraphBlockProps> = ({ block, isVisible
     } else if (e.key === 'Backspace') {
       const selection = window.getSelection();
       const range = selection?.getRangeAt(0);
-      const isAtStart = range?.startOffset === 0;
+      const isAtStart = range?.startOffset === 0 || block.content==='<br>';
+      console.log("Backspace", block.id, isAtStart)
       handleBackspace(block.id, isAtStart || false);
     } else if (e.key === 'Tab') {
       handleTab(block.id, e.shiftKey);

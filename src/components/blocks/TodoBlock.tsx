@@ -68,7 +68,7 @@ export const TodoBlock: React.FC<TodoBlockProps> = ({ block, isVisible }) => {
         onClick={handleToggle}
         className={cn(
           'flex-shrink-0 mt-1.5 w-4 h-4 rounded border-2 flex items-center justify-center',
-          'transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/20',
+          'focus:outline-none',
           isChecked
             ? 'bg-primary border-primary text-white'
             : 'border-muted-foreground hover:border-primary'
@@ -85,7 +85,7 @@ export const TodoBlock: React.FC<TodoBlockProps> = ({ block, isVisible }) => {
           placeholder="输入任务内容..."
           className={cn(
             'text-base leading-relaxed',
-            isChecked && 'text-muted-foreground line-through'
+            // isChecked && 'text-muted-foreground line-through'
           )}
           onContentChange={handleContentChange}
           onKeyDown={handleKeyDown}

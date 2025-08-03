@@ -65,12 +65,12 @@ export const ListBlock: React.FC<ListBlockProps> = ({ block, isVisible }) => {
 
   return (
     <div 
-      className="flex items-start gap-3 my-1"
+      className="flex items-center gap-2 my-1"
       style={{
         paddingLeft: block.indent * 24 // 24px = pl-6
       }}
     >
-      <div className="flex-shrink-0 mt-1.5 w-6 flex justify-center">
+      <div className="flex-shrink-0 w-6 flex justify-center">
         {isOrdered ? (
           <span className="text-muted-foreground text-sm font-medium">
             {displayNumber}.

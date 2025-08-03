@@ -21,6 +21,16 @@ export interface SlashMenuItem {
   keywords: string[];
 }
 
+/**
+ * 富文本编辑引擎，状态管理
+ * @blocks: 所有内容块
+ * @focusedBlockId: 上下切换或鼠标点击时应该进入编辑状态的内容块
+ * @isSlashMenuOpen: 斜杠快捷面板开启状态
+ * @slashMenuPosition: 斜杠快捷面板开启位置
+ * @slashMenuFilter: 斜杠快捷面板的过滤条件
+ * @theme: 编辑器主题
+ * @stateCount: 状态计数，用于辅助更新react状态
+ */
 export interface EditorState {
   blocks: Block[];
   focusedBlockId: string | null;
@@ -28,6 +38,7 @@ export interface EditorState {
   slashMenuPosition: { x: number; y: number } | null;
   slashMenuFilter: string;
   theme: 'light' | 'dark';
+  stateCount: number
 }
 
 export interface Position {

@@ -64,7 +64,7 @@ export const Editor: React.FC = () => {
         const visibleIndex = visibleBlocks.findIndex(b => b.id === focusedBlockId);
         
         if (visibleIndex !== -1) {
-          let newIndex;
+          let newIndex: number;
           if (e.key === 'ArrowUp') {
             newIndex = Math.max(0, visibleIndex - 1);
           } else {
@@ -74,6 +74,7 @@ export const Editor: React.FC = () => {
           if (newIndex !== visibleIndex) {
             e.preventDefault();
             setFocusedBlock(visibleBlocks[newIndex].id);
+            console.log('跳转内容块', visibleBlocks[newIndex])
           }
         }
       }
@@ -94,6 +95,7 @@ export const Editor: React.FC = () => {
     const lastVisibleIndex = blockVisibility.lastIndexOf(true);
     if (lastVisibleIndex !== -1) {
       const lastBlock = blocks[lastVisibleIndex];
+      console.log("激活最后一个内容块", lastBlock)
       useEditorStore.getState().setFocusedBlock(lastBlock.id);
     }
   };

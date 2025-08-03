@@ -121,6 +121,8 @@ interface EditorActions {
   // Document operations
   loadDocument: (blocks: Block[]) => void;
   resetDocument: () => void;
+
+  addStateCount: () => void
 }
 
 type EditorStore = EditorState & EditorActions;
@@ -129,11 +131,12 @@ const initialBlocks: Block[] = [
   createBlock('h1', '欢迎使用富文本编辑器'),
   createBlock('p', '输入 / 可以打开快捷功能菜单，选择不同的内容类型。'),
   createBlock('p', '试试这些功能：'),
-  createBlock('ul-item', '输入 # 然后按空格廎可创建标题'),
-  createBlock('ul-item', '输入 - 然后按空格廎可创建列表'),
-  createBlock('ul-item', '输入 1. 然后按空格廎可创建有序列表'),
+  createBlock('ul-item', '输入 # 然后按空格即可创建标题'),
+  createBlock('ul-item', '输入 - 然后按空格即可创建列表'),
+  createBlock('ul-item', '输入 1. 然后按空格即可创建有序列表'),
   createBlock('ul-item', '使用 Tab 和 Shift+Tab 进行缩进和取消缩进'),
 ];
+const MAX_COUNT = 10000000;
 
 export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
   // Initial state
@@ -143,6 +146,13 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
   slashMenuPosition: null,
   slashMenuFilter: '',
   theme: 'dark',
+  stateCount: 0,
+
+  addStateCount: () => {
+    set(state => {
+      state.stateCount = (state.stateCount + 1) % MAX_COUNT
+    })
+  },
   
   // Block operations
   addBlock: (block, atIndex) => {
@@ -202,6 +212,7 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
   setFocusedBlock: (id) => {
     set(state => {
       state.focusedBlockId = id;
+      state.stateCount = (state.stateCount + 1) % MAX_COUNT
     });
   },
   
@@ -272,6 +283,10 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
   
   handleBackspace: (blockId, cursorAtStart) => {
     if (!cursorAtStart) return;
+
+    const isContentEmpty = (c: string) => {
+      return !c || c === "<br>"
+    }
     
     set(state => {
       const currentIndex = state.blocks.findIndex(b => b.id === blockId);
@@ -287,7 +302,7 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
         currentBlock.type = 'p';
         currentBlock.indent = 0;
         currentBlock.props = {};
-      } else if (currentBlock.content === '' && state.blocks.length > 1) {
+      } else if (isContentEmpty(currentBlock.content) && state.blocks.length > 1) {
         // Delete empty paragraph and focus previous
         state.blocks.splice(currentIndex, 1);
         if (currentIndex > 0) {
@@ -295,7 +310,7 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
         } else if (state.blocks.length > 0) {
           state.focusedBlockId = state.blocks[0].id;
         }
-      } else if (currentIndex > 0 && currentBlock.content === '') {
+      } else if (currentIndex > 0 && isContentEmpty(currentBlock.content)) {
         // If current block is empty and not the first block, merge with previous
         const previousBlock = state.blocks[currentIndex - 1];
         state.blocks.splice(currentIndex, 1);
