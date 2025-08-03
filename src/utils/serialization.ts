@@ -33,35 +33,149 @@ export const deserialize = (json: string): Block[] => {
 };
 
 export const exportToMarkdown = (blocks: Block[]): string => {
-  return blocks.map(block => {
-    const indent = '  '.repeat(block.indent);
+  if (blocks.length === 0) return '';
+  
+  const result: string[] = [];
+  let olCounter = 1; // 有序列表的全局计数器
+  
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    const prevBlock = i > 0 ? blocks[i - 1] : null;
+    const nextBlock = i < blocks.length - 1 ? blocks[i + 1] : null;
     
+    const indent = '  '.repeat(block.indent);
+    let blockText = '';
+    
+    // 生成当前block的markdown文本
     switch (block.type) {
       case 'h1':
-        return `# ${block.content}`;
+        blockText = `# ${block.content}`;
+        break;
       case 'h2':
-        return `## ${block.content}`;
+        blockText = `## ${block.content}`;
+        break;
       case 'h3':
-        return `### ${block.content}`;
+        blockText = `### ${block.content}`;
+        break;
       case 'h4':
-        return `#### ${block.content}`;
+        blockText = `#### ${block.content}`;
+        break;
       case 'h5':
-        return `##### ${block.content}`;
+        blockText = `##### ${block.content}`;
+        break;
       case 'h6':
-        return `###### ${block.content}`;
+        blockText = `###### ${block.content}`;
+        break;
       case 'quote':
-        return `${indent}> ${block.content}`;
+        blockText = `${indent}> ${block.content}`;
+        break;
       case 'ol-item':
-        return `${indent}${block.props?.start || 1}. ${block.content}`;
+        // 如果前一个不是有序列表项，重置计数器
+        if (prevBlock?.type !== 'ol-item') {
+          olCounter = block.props?.start || 1;
+        }
+        blockText = `${indent}${olCounter}. ${block.content}`;
+        olCounter++;
+        break;
       case 'ul-item':
-        return `${indent}- ${block.content}`;
+        blockText = `${indent}- ${block.content}`;
+        break;
       case 'todo':
         const checked = block.props?.checked ? 'x' : ' ';
-        return `${indent}- [${checked}] ${block.content}`;
+        blockText = `${indent}- [${checked}] ${block.content}`;
+        break;
       case 'divider':
-        return '---';
+        blockText = '---';
+        break;
+      case 'p':
       default:
-        return `${indent}${block.content}`;
+        blockText = `${indent}${block.content}`;
+        break;
     }
-  }).join('\n\n');
+    
+    result.push(blockText);
+    
+    // 根据转移规则添加适当的分隔符
+    if (nextBlock) {
+      const separator = getBlockSeparator(block, nextBlock);
+      if (separator) {
+        result.push(separator);
+      }
+    }
+  }
+  
+  return result.join('\n');
+};
+
+/**
+ * 获取两个相邻block之间的分隔符
+ * @param currentBlock 当前block
+ * @param nextBlock 下一个block
+ * @returns 分隔符字符串，如果不需要分隔符则返回null
+ */
+const getBlockSeparator = (currentBlock: Block, nextBlock: Block): string | null => {
+  const isHeading = (type: string) => ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(type);
+  const isList = (type: string) => ['ol-item', 'ul-item', 'todo'].includes(type);
+  
+  // 段落(p)与段落(p)之间空一行
+  if (currentBlock.type === 'p' && nextBlock.type === 'p') {
+    return ' ';
+  }
+  
+  // 列表项之间直接换行（不需要额外分隔符）
+  if (isList(currentBlock.type) && isList(nextBlock.type)) {
+    return null;
+  }
+  
+  // 相邻标题之间直接换行
+  if (isHeading(currentBlock.type) && isHeading(nextBlock.type)) {
+    return null;
+  }
+  
+  // quote block之间要空一个>空行
+  if (currentBlock.type === 'quote' && nextBlock.type === 'quote') {
+    const indent = '  '.repeat(Math.min(currentBlock.indent, nextBlock.indent));
+    return `${indent}>`;
+  }
+  
+  // 分割线前后都空一行
+  if (currentBlock.type === 'divider' || nextBlock.type === 'divider') {
+    return ' ';
+  }
+  
+  // 段落与其他类型之间空一行
+  if (currentBlock.type === 'p' || nextBlock.type === 'p') {
+    return '\n';
+  }
+  
+  // 标题与非标题之间空一行
+  if (isHeading(currentBlock.type) && !isHeading(nextBlock.type)) {
+    return '\n';
+  }
+  
+  // 非标题与标题之间空一行
+  if (!isHeading(currentBlock.type) && isHeading(nextBlock.type)) {
+    return '';
+  }
+  
+  // quote与非quote之间空一行
+  if (currentBlock.type === 'quote' && nextBlock.type !== 'quote') {
+    return '';
+  }
+  
+  if (currentBlock.type !== 'quote' && nextBlock.type === 'quote') {
+    return '';
+  }
+  
+  // 列表与非列表之间空一行
+  if (isList(currentBlock.type) && !isList(nextBlock.type)) {
+    return '';
+  }
+  
+  if (!isList(currentBlock.type) && isList(nextBlock.type)) {
+    return '';
+  }
+  
+  // 默认情况下直接换行
+  return null;
 };

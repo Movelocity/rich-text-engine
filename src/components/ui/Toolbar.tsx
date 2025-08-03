@@ -1,8 +1,8 @@
 import React from 'react';
-import { Download, Upload, RotateCcw, Save, RotateCw, FileJson } from 'lucide-react';
+import { Download, Upload, RotateCcw, Save, RotateCw, FileJson, SquareChevronRight } from 'lucide-react';
 import { useEditorStore } from '@/store/editorStore';
 import { serialize, deserialize, exportToMarkdown } from '@/utils/serialization';
-import { createBlock } from '@/utils/blockUtils';
+// import { createBlock } from '@/utils/blockUtils';
 import { cn } from '@/utils/cn';
 
 export const Toolbar: React.FC = () => {
@@ -29,6 +29,12 @@ export const Toolbar: React.FC = () => {
     a.click();
     URL.revokeObjectURL(url);
   };
+
+  const handleExportMdToConsole = () => {
+    console.log(blocks)
+    const markdown = exportToMarkdown(blocks);
+    console.log(markdown);
+  }
 
   const handleImportJSON = () => {
     const input = document.createElement('input');
@@ -145,6 +151,14 @@ export const Toolbar: React.FC = () => {
         title="导出Markdown文件"
       >
         <Download className="w-4 h-4" />
+      </button>
+
+      <button
+        onClick={handleExportMdToConsole}
+        className={toolbarButtonClass}
+        title="导出Markdown到控制台"
+      >
+        <SquareChevronRight className="w-4 h-4" />
       </button>
       
       <div className="w-px h-6 bg-border" />
