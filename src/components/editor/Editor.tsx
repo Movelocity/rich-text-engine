@@ -6,7 +6,7 @@ import { isHeading, getHeadingLevel } from '@/utils/blockUtils';
 import { cn } from '@/utils/cn';
 
 export const Editor: React.FC = () => {
-  const { blocks, theme } = useEditorStore();
+  const { blocks, theme, isSlashMenuOpen } = useEditorStore();
 
   // Apply theme to document
   useEffect(() => {
@@ -119,7 +119,7 @@ export const Editor: React.FC = () => {
         ))}
       </div>
       
-      <SlashMenu />
+      {isSlashMenuOpen && <SlashMenu />}
     </div>
   );
 };

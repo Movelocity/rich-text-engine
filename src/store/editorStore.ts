@@ -10,7 +10,7 @@ export const slashMenuItems: SlashMenuItem[] = [
     description: '创建一级标题',
     icon: 'H1',
     blockType: 'h1',
-    keywords: ['h1', 'heading', '标题', '大标题', '#'],
+    keywords: ['h1', 'heading', 'title1', '标题', '大标题', '#'],
   },
   {
     id: 'h2',
@@ -18,7 +18,7 @@ export const slashMenuItems: SlashMenuItem[] = [
     description: '创建二级标题',
     icon: 'H2',
     blockType: 'h2',
-    keywords: ['h2', 'heading', '标题', '中标题', '##'],
+    keywords: ['h2', 'heading', 'title2', '标题', '中标题', '##'],
   },
   {
     id: 'h3',
@@ -26,7 +26,7 @@ export const slashMenuItems: SlashMenuItem[] = [
     description: '创建三级标题',
     icon: 'H3',
     blockType: 'h3',
-    keywords: ['h3', 'heading', '标题', '小标题', '###'],
+    keywords: ['h3', 'heading', 'title3', '标题', '小标题', '###'],
   },
   {
     id: 'p',
@@ -34,7 +34,7 @@ export const slashMenuItems: SlashMenuItem[] = [
     description: '创建段落文本',
     icon: 'Type',
     blockType: 'p',
-    keywords: ['p', 'paragraph', '正文', '段落'],
+    keywords: ['p', 'paragraph', 'text', '正文', '段落'],
   },
   {
     id: 'ul-item',
@@ -348,6 +348,7 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
   setSlashMenuFilter: (filter) => {
     set(state => {
       state.slashMenuFilter = filter;
+      console.log("setSlashMenuFilter", filter)
     });
   },
   

@@ -11,23 +11,28 @@ export const SlashMenu: React.FC = () => {
     slashMenuFilter,
     hideSlashMenu,
     applySlashMenuItem,
-    setSlashMenuFilter,
   } = useEditorStore();
   
   const menuRef = useRef<HTMLDivElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  
-  const filteredItems = slashMenuItems.filter(item => {
-    const searchText = slashMenuFilter.toLowerCase();
-    return (
-      item.label.toLowerCase().includes(searchText) ||
-      item.description.toLowerCase().includes(searchText) ||
-      item.keywords.some(keyword => keyword.toLowerCase().includes(searchText))
-    );
-  });
+  const [filteredItems, setFilteredItems] = useState<SlashMenuItem[]>([]);
   
   useEffect(() => {
-    setSelectedIndex(0);
+    // setSelectedIndex(0);
+    if (slashMenuFilter === '') {
+      console.log("slashMenuFilter is strangly empty")
+      return
+    }
+    const searchText = slashMenuFilter.toLowerCase();
+    console.log("searchText", searchText)
+    setFilteredItems(slashMenuItems.filter(item => {
+      return (
+        item.label.toLowerCase().includes(searchText) ||
+        item.description.toLowerCase().includes(searchText) ||
+        item.keywords.some(keyword => keyword.toLowerCase().includes(searchText))
+      );
+    }));
+
   }, [slashMenuFilter]);
   
   // Auto scroll selected item into view

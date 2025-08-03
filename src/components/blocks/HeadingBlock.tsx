@@ -20,6 +20,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({ block, isVisible }) 
     toggleFold,
     showSlashMenu,
     hideSlashMenu,
+    convertBlockType,
   } = useEditorStore();
 
   const level = getHeadingLevel(block.type);
@@ -27,6 +28,7 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({ block, isVisible }) 
 
   const handleContentChange = (content: string) => {
     updateBlockContent(block.id, content);
+    console.log(`h [${content}]`);
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -35,20 +37,29 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({ block, isVisible }) 
     } else if (e.key === 'Backspace') {
       const selection = window.getSelection();
       const range = selection?.getRangeAt(0);
-      const isAtStart = range?.startOffset === 0;
+      const isAtStart = range?.startOffset === 0 || block.content === '<br>';
       handleBackspace(block.id, isAtStart || false);
     } else if (e.key === 'Tab') {
       handleTab(block.id, e.shiftKey);
-    } else if (e.key === '/') {
-      setTimeout(() => {
+    } else if (e.key === ' ') {
+      // Check for heading level conversion when space is pressed
+      const text = block.content
+      if (text.startsWith('#')) {
         const selection = window.getSelection();
         if (selection?.rangeCount) {
           const range = selection.getRangeAt(0);
-          const rect = range.getBoundingClientRect();
-          showSlashMenu(block.id, { x: rect.left, y: rect.bottom + 8 });
+          const sharpContent = text.slice(0, range.startOffset)
+          const restContent = text.slice(range.startOffset)
+          const sharpCount = sharpContent.split('#').length - 1;
+          if (sharpCount > 0 && sharpCount <= 6 && sharpCount !== level) {
+            e.preventDefault();
+            const headingType = `h${sharpCount}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+            convertBlockType(block.id, headingType);
+            updateBlockContent(block.id, restContent);
+            return;
+          }
         }
-      }, 0);
-    } else {
+      }
       hideSlashMenu();
     }
   };
