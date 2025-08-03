@@ -1,4 +1,5 @@
 import { Block } from '@/types';
+import { getBlockVariant } from '@/components/editor/BlockEngine';
 
 export const serialize = (blocks: Block[]): string => {
   return JSON.stringify(blocks, null, 2);
@@ -20,6 +21,7 @@ export const deserialize = (json: string): Block[] => {
       
       return {
         id: item.id,
+        variant: getBlockVariant(item.type),
         type: item.type,
         content: item.content,
         indent: Math.max(0, Math.min(5, item.indent)), // Clamp between 0-5
@@ -32,6 +34,7 @@ export const deserialize = (json: string): Block[] => {
   }
 };
 
+/** (Deprecated) 导出为markdown */
 export const exportToMarkdown = (blocks: Block[]): string => {
   if (blocks.length === 0) return '';
   
@@ -108,7 +111,7 @@ export const exportToMarkdown = (blocks: Block[]): string => {
 };
 
 /**
- * 获取两个相邻block之间的分隔符
+ * (Deprecated) 获取两个相邻block之间的分隔符
  * @param currentBlock 当前block
  * @param nextBlock 下一个block
  * @returns 分隔符字符串，如果不需要分隔符则返回null

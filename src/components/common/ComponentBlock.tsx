@@ -77,7 +77,9 @@ export const ComponentBlock: React.FC<ComponentBlockWrapperProps> = ({
       data-block-id={block.id}
       data-block-type={block.type}
     >
-      {children}
+      <div className="flex-1">
+        {children}
+      </div>
       {/** editable input to delete block */}
       <div 
         ref={editableRef}

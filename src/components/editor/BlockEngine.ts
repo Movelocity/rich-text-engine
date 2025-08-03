@@ -5,10 +5,16 @@ import { registerBasicBlocks } from './BlockRegister';
 /** 文档块注册表 */
 const _blockRegistry: Record<string, BlockDef> = {}
 
+export type SerializerContext = {
+  block: Block;
+  prevBlock?: Block;
+  nextBlock?: Block;
+}
+
 export type BlockDef = {
   variant: BlockVariant;
   render: (data: any) => React.ReactNode;  // 渲染UI
-  serializer?: (block: Block) => string;   // 转文本（用于纯文本导出）
+  serializer?: (c: SerializerContext) => string;   // 转文本（用于纯文本导出）
   parser?: (text: string) => Block;        // 转块（用于纯文本导入）
   keywords?: string[];                     // 斜杠菜单关键词
   label?: string;                          // 斜杠菜单标签
@@ -73,4 +79,23 @@ export const getBlockVariant = (type: BlockType): BlockVariant => {
     return 'content';
   }
   return blockDef.variant;
+}
+
+
+export const serializeBlocks = (blocks: Block[]): string => {
+  const result: string[] = [];
+  let olCounter = 1; // 有序列表的全局计数器
+
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    const prevBlock = i > 0 ? blocks[i - 1] : null;
+    const nextBlock = i < blocks.length - 1 ? blocks[i + 1] : null;
+
+    const serializer = _blockRegistry[block.type].serializer;
+    if (serializer) {
+      result.push(serializer({ block, prevBlock, nextBlock }));
+    }
+  }
+
+  return result.join('\n');
 }
