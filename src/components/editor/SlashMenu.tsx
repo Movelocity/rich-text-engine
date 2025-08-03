@@ -8,7 +8,7 @@ export const SlashMenu: React.FC = () => {
   const {
     isSlashMenuOpen,
     slashMenuPosition,
-    slashMenuFilter,
+    // slashMenuFilter,
     hideSlashMenu,
     applySlashMenuItem,
   } = useEditorStore();
@@ -19,21 +19,19 @@ export const SlashMenu: React.FC = () => {
   
   useEffect(() => {
     // setSelectedIndex(0);
+    const slashMenuFilter = useEditorStore.getState().slashMenuFilter;
+
     if (slashMenuFilter === '') {
-      console.log("slashMenuFilter is strangly empty")
+      console.log("slashMenuFilter is empty")
+      // setFilteredItems(slashMenuItems)
       return
     }
     const searchText = slashMenuFilter.toLowerCase();
     console.log("searchText", searchText)
     setFilteredItems(slashMenuItems.filter(item => {
-      return (
-        item.label.toLowerCase().includes(searchText) ||
-        item.description.toLowerCase().includes(searchText) ||
-        item.keywords.some(keyword => keyword.toLowerCase().includes(searchText))
-      );
+      return item.keywords.some(keyword => keyword.toLowerCase().includes(searchText))
     }));
-
-  }, [slashMenuFilter]);
+  });
   
   // Auto scroll selected item into view
   useEffect(() => {
@@ -71,17 +69,12 @@ export const SlashMenu: React.FC = () => {
           e.preventDefault();
           hideSlashMenu();
           break;
-        case 'Backspace':
-          if (slashMenuFilter === '') {
-            hideSlashMenu();
-          }
-          break;
       }
     };
     
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isSlashMenuOpen, selectedIndex, filteredItems, slashMenuFilter, applySlashMenuItem, hideSlashMenu]);
+  }, [isSlashMenuOpen, selectedIndex, filteredItems, applySlashMenuItem, hideSlashMenu]);
   
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -104,7 +97,7 @@ export const SlashMenu: React.FC = () => {
       className={cn(
         'fixed z-50 w-72 max-h-96 overflow-y-hidden',
         'bg-background border border-border rounded-lg shadow-xl',
-        'py-2'
+        'py-2',filteredItems.length === 0 && 'hidden'
       )}
       style={{
         left: slashMenuPosition.x,

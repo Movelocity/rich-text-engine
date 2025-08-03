@@ -28,14 +28,14 @@ export const slashMenuItems: SlashMenuItem[] = [
     blockType: 'h3',
     keywords: ['h3', 'heading', 'title3', '标题', '小标题', '###'],
   },
-  {
-    id: 'p',
-    label: '正文',
-    description: '创建段落文本',
-    icon: 'Type',
-    blockType: 'p',
-    keywords: ['p', 'paragraph', 'text', '正文', '段落'],
-  },
+  // {  /** 不需要额外添加 */
+  //   id: 'p',
+  //   label: '正文',
+  //   description: '创建段落文本',
+  //   icon: 'Type',
+  //   blockType: 'p',
+  //   keywords: ['p', 'paragraph', 'text', '正文', '段落'],
+  // },
   {
     id: 'ul-item',
     label: '无序列表',
@@ -262,7 +262,7 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
       
       const currentBlock = state.blocks[currentIndex];
       
-      if (isList(currentBlock.type) || currentBlock.type === 'todo') {
+      if (isList(currentBlock.type) || currentBlock.type === 'todo' || currentBlock.type === 'quote') {
         // Create new item of same type with same indent
         const newBlock = createBlock(
           currentBlock.type,

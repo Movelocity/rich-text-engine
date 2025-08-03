@@ -37,17 +37,6 @@ export const TodoBlock: React.FC<TodoBlockProps> = ({ block, isVisible }) => {
       handleBackspace(block.id, isAtStart || false);
     } else if (e.key === 'Tab') {
       handleTab(block.id, e.shiftKey);
-    } else if (e.key === '/') {
-      setTimeout(() => {
-        const selection = window.getSelection();
-        if (selection?.rangeCount) {
-          const range = selection.getRangeAt(0);
-          const rect = range.getBoundingClientRect();
-          showSlashMenu(block.id, { x: rect.left, y: rect.bottom + 8 });
-        }
-      }, 0);
-    } else {
-      hideSlashMenu();
     }
   };
 
@@ -59,7 +48,7 @@ export const TodoBlock: React.FC<TodoBlockProps> = ({ block, isVisible }) => {
 
   return (
     <div 
-      className="flex items-start gap-3 my-1"
+      className="flex items-start gap-3"
       style={{
         paddingLeft: block.indent * 24 // 24px = pl-6
       }}

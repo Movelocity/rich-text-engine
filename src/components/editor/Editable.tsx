@@ -94,7 +94,7 @@ export const Editable: React.FC<EditableProps> = ({
   const handlePaste = useCallback((e: React.ClipboardEvent) => {
     e.preventDefault();
     const text = e.clipboardData.getData('text/plain');
-    
+    console.log("paste", text)
     // Insert plain text only
     const selection = window.getSelection();
     if (selection?.rangeCount) {

@@ -12,7 +12,7 @@ export const DividerBlock: React.FC<DividerBlockProps> = ({ block, isVisible }) 
 
   return (
     <div 
-      className="my-8"
+      className="py-6"
       style={{
         paddingLeft: block.indent * 24 // 24px = pl-6
       }}

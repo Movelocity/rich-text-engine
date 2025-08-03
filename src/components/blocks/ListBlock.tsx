@@ -47,17 +47,6 @@ export const ListBlock: React.FC<ListBlockProps> = ({ block, isVisible }) => {
       handleBackspace(block.id, isAtStart || false);
     } else if (e.key === 'Tab') {
       handleTab(block.id, e.shiftKey);
-    } else if (e.key === '/') {
-      setTimeout(() => {
-        const selection = window.getSelection();
-        if (selection?.rangeCount) {
-          const range = selection.getRangeAt(0);
-          const rect = range.getBoundingClientRect();
-          showSlashMenu(block.id, { x: rect.left, y: rect.bottom + 8 });
-        }
-      }, 0);
-    } else {
-      hideSlashMenu();
     }
   };
 

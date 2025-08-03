@@ -93,7 +93,7 @@ export const Editor: React.FC = () => {
     
     // If clicking in empty space, focus last visible block
     const lastVisibleIndex = blockVisibility.lastIndexOf(true);
-    if (lastVisibleIndex !== -1) {
+    if (lastVisibleIndex !== -1 && lastVisibleIndex < 10) { // 超过10个块以后不再自动定位到底部，防止点击容器边框触发跳转
       const lastBlock = blocks[lastVisibleIndex];
       console.log("激活最后一个内容块", lastBlock)
       useEditorStore.getState().setFocusedBlock(lastBlock.id);
@@ -109,7 +109,7 @@ export const Editor: React.FC = () => {
       )}
       onClick={handleEditorClick}
     >
-      <div className="space-y-1">
+      <div className="">
         {blocks.map((block, index) => (
           <BlockWrapper
             key={block.id}
@@ -119,7 +119,7 @@ export const Editor: React.FC = () => {
         ))}
       </div>
       
-      {isSlashMenuOpen && <SlashMenu />}
+      <SlashMenu />
     </div>
   );
 };

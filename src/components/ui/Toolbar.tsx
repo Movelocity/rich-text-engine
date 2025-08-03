@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Upload, RotateCcw, Save } from 'lucide-react';
+import { Download, Upload, RotateCcw, Save, RotateCw, FileJson } from 'lucide-react';
 import { useEditorStore } from '@/store/editorStore';
 import { serialize, deserialize, exportToMarkdown } from '@/utils/serialization';
 import { createBlock } from '@/utils/blockUtils';
@@ -64,14 +64,14 @@ export const Toolbar: React.FC = () => {
       localStorage.setItem('editor-document-timestamp', Date.now().toString());
       
       // Show temporary success message
-      const button = document.activeElement as HTMLButtonElement;
-      const originalText = button?.textContent;
-      if (button) {
-        button.textContent = '已保存';
-        setTimeout(() => {
-          button.textContent = originalText;
-        }, 1000);
-      }
+      // const button = document.activeElement as HTMLButtonElement;
+      // const originalText = button?.textContent;
+      // if (button) {
+      //   button.textContent = '已保存';
+      //   setTimeout(() => {
+      //     button.textContent = originalText;
+      //   }, 1000);
+      // }
     } catch (error) {
       alert('保存失败：' + (error as Error).message);
     }
@@ -107,34 +107,28 @@ export const Toolbar: React.FC = () => {
     )}>
       <button
         onClick={handleSaveToLocalStorage}
-        className={cn(
-          'flex items-center gap-2 px-3 py-1.5 text-sm',
-          'bg-primary text-primary-foreground rounded-md',
-          'hover:bg-primary/90 transition-colors',
-          'focus:outline-none focus:ring-2 focus:ring-primary/20'
-        )}
+        className={toolbarButtonClass}
         title="保存到本地存储"
       >
         <Save className="w-4 h-4" />
-        保存
       </button>
-      
-      <div className="w-px h-6 bg-border" />
       
       <button
         onClick={handleLoadFromLocalStorage}
         className={toolbarButtonClass}
         title="从本地存储加载"
       >
-        <Upload className="w-4 h-4" />
+        <RotateCw className="w-4 h-4" />
       </button>
+
+      <div className="w-px h-6 bg-border" />
       
       <button
         onClick={handleImportJSON}
         className={toolbarButtonClass}
         title="导入JSON文件"
       >
-        <Upload className="w-4 h-4" />
+        <FileJson className="w-4 h-4" />
       </button>
       
       <button
@@ -172,3 +166,10 @@ const toolbarButtonClass = cn(
   'hover:bg-muted transition-colors',
   'focus:outline-none focus:ring-2 focus:ring-primary/20'
 );
+
+const toolbarBlueButtonClass = cn(
+  'flex items-center gap-2 px-3 py-1.5 text-sm',
+  'bg-primary text-primary-foreground rounded-md',
+  'hover:bg-primary/90 transition-colors',
+  'focus:outline-none focus:ring-2 focus:ring-primary/20'
+)

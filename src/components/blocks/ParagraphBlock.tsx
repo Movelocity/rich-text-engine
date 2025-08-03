@@ -93,25 +93,13 @@ export const ParagraphBlock: React.FC<ParagraphBlockProps> = ({ block, isVisible
         return;
       }
     } 
-    // else if (e.key === '/') {
-    //   setTimeout(() => {
-    //     const selection = window.getSelection();
-    //     if (selection?.rangeCount) {
-    //       const range = selection.getRangeAt(0);
-    //       const rect = range.getBoundingClientRect();
-    //       showSlashMenu(block.id, { x: rect.left, y: rect.bottom + 8 });
-    //     }
-    //   }, 0);
-    // } else {
-    //   hideSlashMenu();
-    // }
   };
 
   if (!isVisible) return null;
 
   return (
     <div 
-      className="my-2"
+      className=""
       style={{
         paddingLeft: block.indent * 24 // 24px = pl-6
       }}
