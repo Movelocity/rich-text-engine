@@ -1,6 +1,10 @@
 export type BlockType = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'ol-item' | 'ul-item' | 'quote' | 'todo' | 'divider' | 'image' | 'code-block';
 
-export type BlockVariant = 'title' | 'content' | 'component'
+/**
+ * 第一类：content
+ * 第二类: component, 用于插入组件
+ */
+export type BlockVariant = 'content' | 'component'
 
 export interface Block {
   id: string;
@@ -8,23 +12,22 @@ export interface Block {
   type: BlockType;
   content: string;
   indent: number; // 0-5
-  props?: {
-    checked?: boolean; // for 'todo'
-    folded?: boolean; // for 'h1'-'h6'
-    start?: number; // for 'ol-item'
-    src?: string; // for 'image'
-    alt?: string; // for 'image'
-    language?: string; // for 'code-block'
-  };
+  // props?: {
+  //   checked?: boolean; // for 'todo'
+  //   folded?: boolean; // for 'h1'-'h6'
+  //   start?: number; // for 'ol-item'
+  //   src?: string; // for 'image'
+  //   alt?: string; // for 'image'
+  //   language?: string; // for 'code-block'
+  // };
+  props?: Record<string, any>;
 }
 
 export interface SlashMenuItem {
-  id: string;
   label: string;
-  description: string;
-  icon: string;
   blockType: BlockType;
   keywords: string[];
+  description?: string;
 }
 
 /**

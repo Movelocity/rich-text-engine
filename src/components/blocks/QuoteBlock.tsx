@@ -1,15 +1,14 @@
 import React, { KeyboardEvent } from 'react';
 import { Block } from '@/types';
-import { useEditorStore } from '@/store/editorStore';
-import { Editable } from '@/components/editor/Editable';
+import { useEditorStore } from '@/components/editor/editorStore';
+import { Editable } from '@/components/common/Editable';
 import { cn } from '@/utils/cn';
 
 interface QuoteBlockProps {
   block: Block;
-  isVisible: boolean;
 }
 
-export const QuoteBlock: React.FC<QuoteBlockProps> = ({ block, isVisible }) => {
+export const QuoteBlock: React.FC<QuoteBlockProps> = ({ block }) => {
   const {
     updateBlockContent,
     handleEnter,
@@ -41,7 +40,7 @@ export const QuoteBlock: React.FC<QuoteBlockProps> = ({ block, isVisible }) => {
     }
   };
 
-  if (!isVisible) return null;
+  
 
   return (
     <div 

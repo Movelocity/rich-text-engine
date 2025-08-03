@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { Block } from '@/types';
-import { ComponentBlockWrapper } from '@/components/common/ComponentBlockWrapper';
+import { ComponentBlock } from '@/components/common/ComponentBlock';
 import { cn } from '@/utils/cn';
 
 interface CodeBlockProps {
   block: Block;
-  isVisible: boolean;
 }
 
-export const CodeBlock: React.FC<CodeBlockProps> = ({ block, isVisible }) => {
+export const CodeBlock: React.FC<CodeBlockProps> = ({ block }) => {
   const [copied, setCopied] = useState(false);
 
   const language = block.props?.language || 'text';
@@ -25,12 +24,10 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ block, isVisible }) => {
   };
 
   return (
-    <ComponentBlockWrapper 
-      block={block} 
-      isVisible={isVisible}
-      className="py-4"
-      ariaLabel="代码块，按 Enter 创建新段落，按 Backspace 删除"
-    >
+    // <ComponentBlock 
+    //   isVisible={isVisible}
+    //   ariaLabel="代码块，按 Enter 创建新段落，按 Backspace 删除"
+    // >
       <div className="flex-1">
         <div className="relative rounded-md bg-muted border">
           {/* 代码块头部 */}
@@ -66,6 +63,6 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({ block, isVisible }) => {
           </div>
         </div>
       </div>
-    </ComponentBlockWrapper>
+    // </ComponentBlock>
   );
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Sun, Moon } from 'lucide-react';
-import { useEditorStore } from '@/store/editorStore';
+import { useEditorStore } from '@/components/editor/editorStore';
 import { cn } from '@/utils/cn';
 
 export const ThemeToggle: React.FC = () => {

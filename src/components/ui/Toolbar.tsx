@@ -1,6 +1,6 @@
 import React from 'react';
 import { Download, Upload, RotateCcw, Save, RotateCw, FileJson, SquareChevronRight } from 'lucide-react';
-import { useEditorStore } from '@/store/editorStore';
+import { useEditorStore } from '@/components/editor/editorStore';
 import { serialize, deserialize, exportToMarkdown } from '@/utils/serialization';
 // import { createBlock } from '@/utils/blockUtils';
 import { cn } from '@/utils/cn';

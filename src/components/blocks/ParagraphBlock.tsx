@@ -1,15 +1,14 @@
 import React, { KeyboardEvent } from 'react';
 import { Block } from '@/types';
-import { useEditorStore } from '@/store/editorStore';
-import { Editable } from '@/components/editor/Editable';
+import { useEditorStore } from '@/components/editor/editorStore';
+import { Editable } from '@/components/common/Editable';
 import { cn } from '@/utils/cn';
 
 interface ParagraphBlockProps {
   block: Block;
-  isVisible: boolean;
 }
 
-export const ParagraphBlock: React.FC<ParagraphBlockProps> = ({ block, isVisible }) => {
+export const ParagraphBlock: React.FC<ParagraphBlockProps> = ({ block }) => {
   const {
     isSlashMenuOpen,
     updateBlockContent,
@@ -27,13 +26,12 @@ export const ParagraphBlock: React.FC<ParagraphBlockProps> = ({ block, isVisible
     console.log(`p [${content}]`);
     if (content.startsWith('/') && !content.includes(' ')) {
       setSlashMenuFilter(content.slice(1));
-      console.log("update", content.slice(1))
       setTimeout(() => {
         const selection = window.getSelection();
         if (selection?.rangeCount) {
           const range = selection.getRangeAt(0);
           const rect = range.getBoundingClientRect();
-          showSlashMenu(block.id, { x: rect.left, y: rect.bottom + 8 });
+          showSlashMenu({ x: rect.left, y: rect.bottom + 8 });
         }
       }, 0);
     } else {
@@ -94,8 +92,6 @@ export const ParagraphBlock: React.FC<ParagraphBlockProps> = ({ block, isVisible
       }
     } 
   };
-
-  if (!isVisible) return null;
 
   return (
     <div 

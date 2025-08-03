@@ -57,6 +57,7 @@ block内使用content-editable，block外不使用，防止意外丢失组件
 ```typescript
 interface Block {
   id: string;          // 唯一ID（UUID）
+  variant: 'title' | 'content' | 'component' // 类型3标识为 component
   type: BlockType;     // 类型枚举（'h1' | 'p' | 'ol-item' | ...）
   content: string;     // 文本内容（类型1/2）或原始数据（类型3）
   children?: Block[];  // 子块（仅table类型，存储行/列结构）

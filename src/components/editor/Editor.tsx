@@ -1,9 +1,21 @@
 import React, { useEffect } from 'react';
-import { useEditorStore } from '@/store/editorStore';
-import { BlockWrapper } from './BlockWrapper';
+import { useEditorStore } from '@/components/editor/editorStore';
+import { renderBlock } from './BlockEngine';
 import { SlashMenu } from './SlashMenu';
+import { Block } from '@/types';
 import { isHeading, getHeadingLevel } from '@/utils/blockUtils';
 import { cn } from '@/utils/cn';
+import { ComponentBlock } from '@/components/common/ComponentBlock';
+import { ContentBlock } from '@/components/common/ContentBlock';
+
+export const BlockWrapper = ({ block, isVisible }: { block: Block, isVisible: boolean }) => {
+  // console.log("[BlockWrapper]", block, isVisible);
+  if(block.variant === 'component') {
+    return <ComponentBlock block={block} isVisible={isVisible} children={renderBlock(block)} />;
+  } else {
+    return <ContentBlock block={block} isVisible={isVisible} children={renderBlock(block)} />;
+  }
+};
 
 export const Editor: React.FC = () => {
   const { blocks, theme } = useEditorStore();

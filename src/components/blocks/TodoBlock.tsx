@@ -1,16 +1,15 @@
 import React, { KeyboardEvent } from 'react';
 import { Check } from 'lucide-react';
 import { Block } from '@/types';
-import { useEditorStore } from '@/store/editorStore';
-import { Editable } from '@/components/editor/Editable';
+import { useEditorStore } from '@/components/editor/editorStore';
+import { Editable } from '@/components/common/Editable';
 import { cn } from '@/utils/cn';
 
 interface TodoBlockProps {
   block: Block;
-  isVisible: boolean;
 }
 
-export const TodoBlock: React.FC<TodoBlockProps> = ({ block, isVisible }) => {
+export const TodoBlock: React.FC<TodoBlockProps> = ({ block }) => {
   const {
     updateBlockContent,
     handleEnter,
@@ -44,8 +43,6 @@ export const TodoBlock: React.FC<TodoBlockProps> = ({ block, isVisible }) => {
     toggleTodo(block.id);
   };
 
-  if (!isVisible) return null;
-
   return (
     <div 
       className="flex items-start gap-3"
@@ -72,10 +69,7 @@ export const TodoBlock: React.FC<TodoBlockProps> = ({ block, isVisible }) => {
           blockId={block.id}
           content={block.content}
           placeholder="输入任务内容..."
-          className={cn(
-            'text-base leading-relaxed',
-            // isChecked && 'text-muted-foreground line-through'
-          )}
+          className={cn('text-base leading-relaxed')}
           onContentChange={handleContentChange}
           onKeyDown={handleKeyDown}
         />

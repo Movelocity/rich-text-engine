@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import { Block, BlockType, EditorState, SlashMenuItem } from '@/types';
-import { createBlock, canIndent, canOutdent, isList, isHeading, getNextOrderNumber } from '@/utils/blockUtils';
+import { canIndent, canOutdent, isList, isHeading, getNextOrderNumber } from '@/utils/blockUtils';
+import { createBlock, getBlockVariant } from '@/components/editor/BlockEngine';
 
 interface EditorActions {
   // Block operations
@@ -29,7 +30,7 @@ interface EditorActions {
   handleTab: (blockId: string, shiftKey: boolean) => void;
   
   // Slash menu
-  showSlashMenu: (blockId: string, position: { x: number; y: number }) => void;
+  showSlashMenu: (position: { x: number; y: number }) => void;
   hideSlashMenu: () => void;
   setSlashMenuFilter: (filter: string) => void;
   applySlashMenuItem: (item: SlashMenuItem) => void;
@@ -164,6 +165,7 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
       const block = state.blocks.find(b => b.id === id);
       if (block) {
         block.type = newType;
+        block.variant = getBlockVariant(newType);
         
         // Reset certain props when converting
         if (block.props) {
@@ -253,12 +255,11 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
     }
   },
   
-  showSlashMenu: (blockId, position) => {
+  showSlashMenu: (position) => {
     set(state => {
       state.isSlashMenuOpen = true;
       state.slashMenuPosition = position;
-      state.focusedBlockId = blockId;
-      state.slashMenuFilter = '';
+      // state.focusedBlockId = blockId;
     });
   },
   
@@ -283,6 +284,7 @@ export const useEditorStore = create<EditorStore>()(immer((set, get) => ({
         const block = state.blocks.find(b => b.id === state.focusedBlockId);
         if (block) {
           block.type = item.blockType;
+          block.variant = getBlockVariant(item.blockType);
           block.content = '';
           
           // Set appropriate props

@@ -1,21 +1,5 @@
 import { nanoid } from 'nanoid';
-import { Block, BlockType } from '@/types';
-
-export const createBlock = (
-  type: BlockType,
-  content: string = '',
-  indent: number = 0,
-  props?: Block['props']
-): Block => {
-  return {
-    id: nanoid(),
-    variant: 'content',
-    type,
-    content,
-    indent,
-    props,
-  };
-};
+import { Block, BlockType, BlockVariant } from '@/types';
 
 export const isHeading = (type: BlockType): boolean => {
   return ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(type);

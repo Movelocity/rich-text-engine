@@ -1,16 +1,15 @@
 import React, { KeyboardEvent } from 'react';
 import { Block } from '@/types';
-import { useEditorStore } from '@/store/editorStore';
-import { Editable } from '@/components/editor/Editable';
+import { useEditorStore } from '@/components/editor/editorStore';
+import { Editable } from '@/components/common/Editable';
 import { calculateOrderedListNumbers } from '@/utils/blockUtils';
 import { cn } from '@/utils/cn';
 
 interface ListBlockProps {
   block: Block;
-  isVisible: boolean;
 }
 
-export const ListBlock: React.FC<ListBlockProps> = ({ block, isVisible }) => {
+export const ListBlock: React.FC<ListBlockProps> = ({ block }) => {
   const {
     blocks,
     updateBlockContent,
@@ -49,8 +48,6 @@ export const ListBlock: React.FC<ListBlockProps> = ({ block, isVisible }) => {
       handleTab(block.id, e.shiftKey);
     }
   };
-
-  if (!isVisible) return null;
 
   return (
     <div 

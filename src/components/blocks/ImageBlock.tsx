@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { Block } from '@/types';
-import { ComponentBlockWrapper } from '@/components/common/ComponentBlockWrapper';
+import { ComponentBlock } from '@/components/common/ComponentBlock';
 import { cn } from '@/utils/cn';
 
 interface ImageBlockProps {
   block: Block;
-  isVisible: boolean;
 }
 
-export const ImageBlock: React.FC<ImageBlockProps> = ({ block, isVisible }) => {
+export const ImageBlock: React.FC<ImageBlockProps> = ({ block }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
@@ -26,12 +25,12 @@ export const ImageBlock: React.FC<ImageBlockProps> = ({ block, isVisible }) => {
   };
 
   return (
-    <ComponentBlockWrapper 
-      block={block} 
-      isVisible={isVisible}
-      className="py-4"
-      ariaLabel="图片块，按 Enter 创建新段落，按 Backspace 删除"
-    >
+    // <ComponentBlock 
+    //   block={block} 
+    //   isVisible={isVisible}
+    //   className="py-4"
+    //   ariaLabel="图片块，按 Enter 创建新段落，按 Backspace 删除"
+    // >
       <div className="flex-1 flex flex-col space-y-2">
         {/* 图片容器 */}
         <div className="relative rounded-md overflow-hidden bg-muted">
@@ -81,6 +80,6 @@ export const ImageBlock: React.FC<ImageBlockProps> = ({ block, isVisible }) => {
           </div>
         )}
       </div>
-    </ComponentBlockWrapper>
+    // </ComponentBlock>
   );
 };

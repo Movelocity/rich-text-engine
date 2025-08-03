@@ -1,17 +1,16 @@
 import React, { KeyboardEvent } from 'react';
 import { ChevronRight, ChevronDown } from 'lucide-react';
 import { Block } from '@/types';
-import { useEditorStore } from '@/store/editorStore';
-import { Editable } from '@/components/editor/Editable';
+import { useEditorStore } from '@/components/editor/editorStore';
+import { Editable } from '@/components/common/Editable';
 import { cn } from '@/utils/cn';
 import { getHeadingLevel } from '@/utils/blockUtils';
 
 interface HeadingBlockProps {
   block: Block;
-  isVisible: boolean;
 }
 
-export const HeadingBlock: React.FC<HeadingBlockProps> = ({ block, isVisible }) => {
+export const HeadingBlock: React.FC<HeadingBlockProps> = ({ block }) => {
   const {
     updateBlockContent,
     handleEnter,
@@ -79,8 +78,6 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({ block, isVisible }) 
       default: return base;
     }
   };
-
-  if (!isVisible) return null;
 
   return (
     <div className="group relative">

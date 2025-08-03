@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, KeyboardEvent, useCallback } from 'react';
-import { useEditorStore } from '@/store/editorStore';
+import { useEditorStore } from '@/components/editor/editorStore';
 import { cn } from '@/utils/cn';
 
 interface EditableProps {
@@ -11,6 +11,7 @@ interface EditableProps {
   onKeyDown?: (e: KeyboardEvent<HTMLDivElement>) => void;
 }
 
+/** HTML Content Editable */
 export const Editable: React.FC<EditableProps> = ({
   blockId,
   content,

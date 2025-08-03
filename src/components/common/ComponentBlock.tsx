@@ -1,6 +1,6 @@
 import React, { KeyboardEvent, useRef, useEffect, ReactNode } from 'react';
 import { Block } from '@/types';
-import { useEditorStore } from '@/store/editorStore';
+import { useEditorStore } from '@/components/editor/editorStore';
 import { cn } from '@/utils/cn';
 
 interface ComponentBlockWrapperProps {
@@ -15,12 +15,12 @@ interface ComponentBlockWrapperProps {
  * 非可编辑块的通用包装器
  * 为类型3的块（分割线、图片、代码块等）提供统一的焦点管理和键盘交互
  */
-export const ComponentBlockWrapper: React.FC<ComponentBlockWrapperProps> = ({ 
+export const ComponentBlock: React.FC<ComponentBlockWrapperProps> = ({ 
   block, 
   isVisible, 
   children, 
   className = '',
-  ariaLabel = '块，按 Enter 创建新段落，按 Backspace 删除'
+  // ariaLabel = '块，按 Enter 创建新段落，按 Backspace 删除'
 }) => {
   const editableRef = useRef<HTMLDivElement>(null);
   const {
@@ -70,10 +70,12 @@ export const ComponentBlockWrapper: React.FC<ComponentBlockWrapperProps> = ({
 
   return (
     <div 
-      className={cn("py-6 flex items-center group", className)}
+      className={cn("py-4 flex items-center group", className)}
       style={{
         paddingLeft: block.indent * 24 // 24px = pl-6
       }}
+      data-block-id={block.id}
+      data-block-type={block.type}
     >
       {children}
       {/** editable input to delete block */}
@@ -88,7 +90,7 @@ export const ComponentBlockWrapper: React.FC<ComponentBlockWrapperProps> = ({
         onKeyDown={handleKeyDown}
         onFocus={handleFocus}
         role="textbox"
-        aria-label={ariaLabel}
+        // aria-label={ariaLabel}
       />
     </div>
   );

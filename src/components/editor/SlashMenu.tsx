@@ -1,38 +1,28 @@
-import React, { useEffect, useRef, useState } from 'react';
-import * as Icons from 'lucide-react';
-import { useEditorStore } from '@/store/editorStore';
-import { slashMenuItems } from '@/utils/block-config';
-import { SlashMenuItem } from '@/types';
+import React, { useEffect, useRef, useState, useMemo } from 'react';
+import { useEditorStore } from '@/components/editor/editorStore';
 import { cn } from '@/utils/cn';
+import { getSlashMenuItems } from './BlockEngine';
+
+const slashMenuItems = getSlashMenuItems()
 
 export const SlashMenu: React.FC = () => {
   const {
     isSlashMenuOpen,
     slashMenuPosition,
-    // slashMenuFilter,
+    slashMenuFilter,
     hideSlashMenu,
     applySlashMenuItem,
   } = useEditorStore();
   
   const menuRef = useRef<HTMLDivElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [filteredItems, setFilteredItems] = useState<SlashMenuItem[]>([]);
-  
-  useEffect(() => {
-    // setSelectedIndex(0);
-    const slashMenuFilter = useEditorStore.getState().slashMenuFilter;
 
-    if (slashMenuFilter === '') {
-      console.log("slashMenuFilter is empty")
-      // setFilteredItems(slashMenuItems)
-      return
-    }
-    const searchText = slashMenuFilter.toLowerCase();
-    console.log("searchText", searchText)
-    setFilteredItems(slashMenuItems.filter(item => {
-      return item.keywords.some(keyword => keyword.toLowerCase().includes(searchText))
-    }));
-  });
+  const filteredItems = useMemo(() => {
+    const slashMenuFilter = useEditorStore.getState().slashMenuFilter;
+    return slashMenuItems.filter(item => {
+      return item.keywords.some(keyword => keyword.toLowerCase().includes(slashMenuFilter.toLowerCase()))
+    });
+  }, [slashMenuFilter]);
   
   // Auto scroll selected item into view
   useEffect(() => {
@@ -111,11 +101,11 @@ export const SlashMenu: React.FC = () => {
         </div>
       ) : (
         filteredItems.map((item, index) => {
-          const IconComponent = (Icons as any)[item.icon] || Icons.Type;
+          // const IconComponent = (Icons as any)[item.icon] || Icons.Type;
           
           return (
             <button
-              key={item.id}
+              key={item.blockType}
               className={cn(
                 'w-full flex items-center gap-3 px-3 py-2 text-left',
                 'transition-colors duration-150',
@@ -125,12 +115,12 @@ export const SlashMenu: React.FC = () => {
               onClick={() => applySlashMenuItem(item)}
               onMouseEnter={() => setSelectedIndex(index)}
             >
-              <div className={cn(
+              {/* <div className={cn(
                 'flex-shrink-0 w-8 h-8 rounded-md flex items-center justify-center',
                 'bg-primary/10 text-primary'
               )}>
                 <IconComponent className="w-4 h-4" />
-              </div>
+              </div> */}
               
               <div className="flex-1 min-w-0">
                 <div className="font-medium text-sm text-foreground">
