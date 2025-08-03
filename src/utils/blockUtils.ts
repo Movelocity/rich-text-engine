@@ -9,6 +9,7 @@ export const createBlock = (
 ): Block => {
   return {
     id: nanoid(),
+    variant: 'content',
     type,
     content,
     indent,
@@ -35,24 +36,6 @@ export const canIndent = (block: Block): boolean => {
 
 export const canOutdent = (block: Block): boolean => {
   return block.indent > 0;
-};
-
-export const getBlockDisplay = (type: BlockType): string => {
-  const displays: Record<BlockType, string> = {
-    h1: '大标题',
-    h2: '中标题',
-    h3: '小标题',
-    h4: '标题4',
-    h5: '标题5',
-    h6: '标题6',
-    p: '正文',
-    'ol-item': '有序列表',
-    'ul-item': '无序列表',
-    quote: '引用',
-    todo: '任务清单',
-    divider: '分割线',
-  };
-  return displays[type];
 };
 
 export const getNextOrderNumber = (blocks: Block[], currentIndex: number): number => {

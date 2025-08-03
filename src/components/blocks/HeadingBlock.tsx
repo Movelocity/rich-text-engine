@@ -18,7 +18,6 @@ export const HeadingBlock: React.FC<HeadingBlockProps> = ({ block, isVisible }) 
     handleBackspace,
     handleTab,
     toggleFold,
-    showSlashMenu,
     hideSlashMenu,
     convertBlockType,
   } = useEditorStore();

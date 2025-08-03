@@ -1,7 +1,10 @@
-export type BlockType = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'ol-item' | 'ul-item' | 'quote' | 'todo' | 'divider';
+export type BlockType = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'ol-item' | 'ul-item' | 'quote' | 'todo' | 'divider' | 'image' | 'code-block';
+
+export type BlockVariant = 'title' | 'content' | 'component'
 
 export interface Block {
   id: string;
+  variant: BlockVariant;
   type: BlockType;
   content: string;
   indent: number; // 0-5
@@ -9,6 +12,9 @@ export interface Block {
     checked?: boolean; // for 'todo'
     folded?: boolean; // for 'h1'-'h6'
     start?: number; // for 'ol-item'
+    src?: string; // for 'image'
+    alt?: string; // for 'image'
+    language?: string; // for 'code-block'
   };
 }
 

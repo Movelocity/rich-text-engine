@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as Icons from 'lucide-react';
-import { useEditorStore, slashMenuItems } from '@/store/editorStore';
+import { useEditorStore } from '@/store/editorStore';
+import { slashMenuItems } from '@/utils/block-config';
 import { SlashMenuItem } from '@/types';
 import { cn } from '@/utils/cn';
 
