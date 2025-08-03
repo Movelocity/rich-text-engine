@@ -2,6 +2,7 @@ import React from 'react';
 import { Download, Upload, RotateCcw, Save, RotateCw, FileJson, SquareChevronRight } from 'lucide-react';
 import { useEditorStore } from '@/components/editor/editorStore';
 import { serialize, deserialize, exportToMarkdown } from '@/utils/serialization';
+import { serializeBlocks } from '@/components/editor/BlockEngine';
 // import { createBlock } from '@/utils/blockUtils';
 import { cn } from '@/utils/cn';
 
@@ -20,7 +21,7 @@ export const Toolbar: React.FC = () => {
   };
 
   const handleExportMarkdown = () => {
-    const markdown = exportToMarkdown(blocks);
+    const markdown = serializeBlocks(blocks);
     const blob = new Blob([markdown], { type: 'text/markdown' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -32,7 +33,7 @@ export const Toolbar: React.FC = () => {
 
   const handleExportMdToConsole = () => {
     console.log(blocks)
-    const markdown = exportToMarkdown(blocks);
+    const markdown = serializeBlocks(blocks);
     console.log(markdown);
   }
 
